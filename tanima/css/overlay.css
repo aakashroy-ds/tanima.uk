@@ -1,0 +1,45 @@
+/* "Website under construction" layer. Change the tint here. */
+.build-layer {
+  position: fixed; inset: 0; z-index: 9999;
+  display: grid; place-items: center; padding: 16px;
+  background: rgba(8, 24, 68, 0.8); /* 0.4 opacity = 60% transparent */
+  cursor: not-allowed;
+  -webkit-user-select: none; user-select: none;
+}
+.build-card {
+  width: min(340px, 100%); max-height: 100%; padding: 24px;
+  background: #0b1c4d; color: #fff; text-align: center;
+  border-radius: 14px; box-shadow: 0 20px 60px rgba(0, 0, 0, .35);
+}
+.build-card h2 { font-size: 1.5rem; margin: 18px 0 4px; }
+.build-card p { font-size: .9rem; color: #c9d5f5; }
+
+/* A browser window whose page assembles block by block */
+.build-window { background: #fff; border-radius: 8px; overflow: hidden; }
+.build-bar { display: flex; gap: 5px; padding: 8px 10px; background: #dbe3f7; }
+.build-bar i { width: 8px; height: 8px; border-radius: 50%; background: #7d8fc4; }
+.build-page { display: grid; grid-template-columns: repeat(3, 1fr); grid-template-rows: 14px 62px 40px; gap: 8px; padding: 12px; }
+.build-page b {
+  background: #3f63c9; border-radius: 3px; opacity: 0;
+  animation: build-drop 3.6s ease-in-out infinite;
+  animation-delay: calc(var(--n) * .3s);
+}
+.build-page .wide { grid-column: 1 / -1; }
+.build-page .hero-block { background: #8aa6f0; }
+
+.build-progress { height: 6px; margin-top: 18px; background: rgba(255,255,255,.18); border-radius: 3px; overflow: hidden; }
+.build-progress span { display: block; width: 40%; height: 100%; background: #f2c14e; border-radius: 3px; animation: build-slide 1.6s ease-in-out infinite; }
+
+@keyframes build-drop {
+  0% { opacity: 0; transform: translateY(-14px) scale(.9); }
+  15%, 70% { opacity: 1; transform: none; }
+  85%, 100% { opacity: 0; }
+}
+@keyframes build-slide {
+  from { transform: translateX(-100%); }
+  to { transform: translateX(250%); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .build-page b { animation: none; opacity: 1; }
+  .build-progress span { animation: none; }
+}
